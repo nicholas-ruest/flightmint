@@ -1,0 +1,12 @@
+[package]
+name="probe-selector"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+license.workspace=true
+repository.workspace=true
+[dependencies]
+probe-contract={path="../probe-contract"}
+probe-ancestry={path="../probe-ancestry"}
+probe-sensitivity={path="../probe-sensitivity"}
+probe-cost={path="../probe-cost"}

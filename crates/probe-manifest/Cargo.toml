@@ -1,0 +1,9 @@
+[package]
+name="probe-manifest"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+license.workspace=true
+repository.workspace=true
+[dependencies]
+probe-contract={path="../probe-contract"}
