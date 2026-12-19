@@ -18,7 +18,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: sudo apt-get update && sudo apt-get install -y ripgrep libxml2-utils
       - run: cargo install cargo-audit --version 0.22.1 --locked
-      - run: cargo install wasm-pack --version 0.15.1 --locked
+      # wasm-pack 0.15.1's installer graph requires Rust 1.91, while FlightMint's
+      # application MSRV remains independently validated on Rust 1.85 below.
+      - run: rustup toolchain install 1.91.0 --profile minimal
+      - run: cargo +1.91.0 install wasm-pack --version 0.15.1 --locked
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: ./scripts/validate.sh
